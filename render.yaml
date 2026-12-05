@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: webbound-bot
+    runtime: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: python bot.py
+    envVars:
+      - key: DISCORD_TOKEN
+        sync: false
+      - key: MEMBER_ROLE_NAME
+        value: Server Member
+      - key: WELCOME_CHANNEL_NAME
+        value: welcome
