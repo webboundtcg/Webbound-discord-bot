@@ -13,12 +13,12 @@
  {
   "name": "Trekh'shul",
   "job": "Web-Faced",
-  "element": "Earth",
+  "element": "Earth/Fire",
   "cost": 5,
   "power": 9000,
   "rarity": "Remnant-Touched",
   "type": "S",
-  "text": "When Trekh'shul enters, search your deck for Doloram'quam — Khal'tul and add the chosen card to your hand.",
+  "text": "When Trekh'shul enters, search your deck for Doloram'quam \u2014 Khal'tul and add the chosen card to your hand.",
   "key": "web"
  },
  {
@@ -46,7 +46,7 @@
  {
   "name": "Vekk'ha",
   "job": "Boar-Mind",
-  "element": "Earth",
+  "element": "Earth/Fire",
   "cost": 5,
   "power": 10000,
   "rarity": "Remnant-Touched",
@@ -249,7 +249,7 @@
   "power": 0,
   "rarity": "Blooded",
   "type": "M",
-  "text": "Choose an auto-ability or a Manifestation. Cancel the effect of the chosen auto-ability or Manifestation. (Instant — play Vaul'nakka's Refusal in response.)",
+  "text": "Choose an auto-ability or a Manifestation. Cancel the effect of the chosen auto-ability or Manifestation. (Instant \u2014 play Vaul'nakka's Refusal in response.)",
   "key": "refusal"
  },
  {
@@ -260,7 +260,7 @@
   "power": 0,
   "rarity": "Blooded",
   "type": "M",
-  "text": "Choose a Strand you control — the chosen Strand gains +1000 for each card in your Fray until end of turn, then takes that much damage at end of turn.",
+  "text": "Choose a Strand you control \u2014 the chosen Strand gains +1000 for each card in your Fray until end of turn, then takes that much damage at end of turn.",
   "key": "shackle"
  },
  {
@@ -293,7 +293,7 @@
   "power": 0,
   "rarity": "Khal'tul",
   "type": "R",
-  "text": "Attach to a Strand. Holder gains +1000. When the holder enters, draw 1 card — for Gaia, draw 2 instead.",
+  "text": "Attach to a Strand. Holder gains +1000. When the holder enters, draw 1 card \u2014 for Gaia, draw 2 instead.",
   "key": "voice"
  },
  {
@@ -304,7 +304,7 @@
   "power": 0,
   "rarity": "Khal'tul",
   "type": "R",
-  "text": "Attach to a Strand. When the holder would be broken, send this Scabbard to the Slumber instead. For Jill: Jill also gains +2000.",
+  "text": "Attach to a Strand. When the holder would be defeated, send this Scabbard to the Slumber instead. For Jill: Jill also gains +2000.",
   "key": "grief"
  },
  {
@@ -414,7 +414,7 @@
   "power": 8000,
   "rarity": "Blooded",
   "type": "S",
-  "text": "Iris cannot be blocked by dimmed Strands.",
+  "text": "Iris cannot be blocked by Strands of cost 4 or more.",
   "key": "irisII"
  },
  {
@@ -425,7 +425,7 @@
   "power": 9000,
   "rarity": "Remnant-Touched",
   "type": "S",
-  "text": "First Strike. Whenever an Inner Circle Strand you control breaks a Strand by damage, draw 1 card.",
+  "text": "First Strike. Whenever an Inner Circle Strand you control defeats a Strand by damage, draw 1 card.",
   "key": "irisIII"
  },
  {
@@ -546,22 +546,22 @@
   "power": 0,
   "rarity": "Remnant-Touched",
   "type": "B",
-  "text": "When Uuro'na enters, activate up to 2 of your Roots. At the start of your turn, if you control Alizea, look at the top card of your deck; you may put the top card on the bottom.",
+  "text": "When Uuro'na enters, activate up to 2 of your Roots. At the start of your turn, if you control Alizea Lauriault, look at the top card of your deck; you may put the top card on the bottom.",
   "key": "uuro"
  },
  {
-  "name": "Daiya",
+  "name": "Daiya Lauriault",
   "job": "Lauriault Mother",
   "element": "Life",
   "cost": 4,
   "power": 0,
   "rarity": "Blooded",
   "type": "B",
-  "text": "Your Elani and Alizea Strands gain +1000. When Daiya enters, search your deck for Elani or Alizea and add the chosen card to your hand.",
+  "text": "Your Elani Lauriault and Alizea Lauriault Strands gain +1000. When Daiya Lauriault enters, search your deck for Elani Lauriault or Alizea Lauriault and add the chosen card to your hand.",
   "key": "daiyaM"
  },
  {
-  "name": "Alizea",
+  "name": "Alizea Lauriault",
   "job": "Apprentice",
   "element": "Life",
   "cost": 4,
@@ -607,7 +607,7 @@
  {
   "name": "Rhun'dek",
   "job": "Ember-Limb",
-  "element": "Fire",
+  "element": "Fire/Earth",
   "cost": 5,
   "power": 9000,
   "rarity": "Remnant-Touched",
@@ -627,7 +627,7 @@
   "key": "brawler"
  },
  {
-  "name": "Ducimus",
+  "name": "Ducimus Godrein",
   "job": "Brawler",
   "element": "Fire",
   "cost": 4,
@@ -638,7 +638,7 @@
   "key": "brawler"
  },
  {
-  "name": "Raufa",
+  "name": "Raufa Ojivoq",
   "job": "Brawler",
   "element": "Fire",
   "cost": 4,
@@ -678,7 +678,7 @@
   "power": 5000,
   "rarity": "Clan",
   "type": "S",
-  "text": "When a Strand damaged by Ojal Heart-Eater this turn is broken, Ojal Heart-Eater gains +2000 until end of turn.",
+  "text": "When a Strand damaged by Ojal Heart-Eater this turn is defeated, Ojal Heart-Eater gains +2000 until end of turn.",
   "key": "heart"
  },
  {
@@ -810,7 +810,7 @@
   "power": 0,
   "rarity": "Clan",
   "type": "B",
-  "text": "The family's plain Root — no ability, just the beat that keeps the team moving.",
+  "text": "The family's plain Root \u2014 no ability, just the beat that keeps the team moving.",
   "key": "covdrum"
  },
  {
@@ -865,7 +865,7 @@
   "power": 0,
   "rarity": "Blooded",
   "type": "M",
-  "text": "Break all Strands of cost 2 or less.",
+  "text": "Defeat all Strands of cost 2 or less.",
   "key": "palace"
  },
  {
@@ -986,7 +986,7 @@
   "power": 9000,
   "rarity": "Remnant-Touched",
   "type": "S",
-  "text": "When Verdant Sentinel enters, if you control Doloram'quam — Echoborne, draw 2 cards. While you control Doloram'quam — Echoborne, Verdant Sentinel gains +1000 and your Doloram'quam — Echoborne gains +1000.",
+  "text": "When Verdant Sentinel enters, if you control Doloram'quam \u2014 Echoborne, draw 2 cards. While you control Doloram'quam \u2014 Echoborne, Verdant Sentinel gains +1000 and your Doloram'quam \u2014 Echoborne gains +1000.",
   "key": "gaiaVS2"
  },
  {
@@ -1085,7 +1085,7 @@
   "power": 9000,
   "rarity": "Remnant-Touched",
   "type": "S",
-  "text": "When one of your other Strands would be broken by damage, you may dim Thrihildr instead. If you do, that Strand survives and all damage on that Strand is removed.",
+  "text": "When one of your other Strands would be defeated by damage, you may dim Thrihildr instead. If you do, that Strand survives and all damage on that Strand is removed.",
   "key": "thriSav"
  },
  {
@@ -1151,132 +1151,132 @@
   "power": 8000,
   "rarity": "Remnant-Touched",
   "type": "S",
-  "text": "When Devyansh enters, choose 1 of your Strands: the chosen Strand gains +2000 until end of turn — or +3000 if the chosen Strand is Jyotsna, Zira, or Ducimus.",
+  "text": "When Devyansh enters, choose 1 of your Strands: the chosen Strand gains +2000 until end of turn \u2014 or +3000 if the chosen Strand is Jyotsna, Zira, or Ducimus Godrein.",
   "key": "devKing"
  },
  {
-  "name": "Raufa",
+  "name": "Raufa Ojivoq",
   "job": "Jackal",
   "element": "Water",
   "cost": 4,
   "power": 8000,
   "rarity": "Remnant-Touched",
   "type": "S",
-  "text": "When Raufa attacks, if you control Elenith or Ducimus, Raufa gains +2000 until end of turn.",
+  "text": "When Raufa Ojivoq attacks, if you control Elenith Scalaidhe or Ducimus Godrein, Raufa Ojivoq gains +2000 until end of turn.",
   "key": "raufaJ"
  },
  {
-  "name": "Elenith",
+  "name": "Elenith Scalaidhe",
   "job": "Jackal",
   "element": "Water",
   "cost": 4,
   "power": 8000,
   "rarity": "Remnant-Touched",
   "type": "S",
-  "text": "When Elenith enters, if you control Raufa or Ducimus, choose 1 of your opponent's Strands and dim the chosen Strand.",
+  "text": "When Elenith Scalaidhe enters, if you control Raufa Ojivoq or Ducimus Godrein, choose 1 of your opponent's Strands and dim the chosen Strand.",
   "key": "elenJ"
  },
  {
-  "name": "Ducimus",
+  "name": "Ducimus Godrein",
   "job": "Jackal",
   "element": "Water",
   "cost": 4,
   "power": 8000,
   "rarity": "Remnant-Touched",
   "type": "S",
-  "text": "When Ducimus is blocked, Ducimus deals 1000 damage to the blocking Strand before damage is dealt.",
+  "text": "When Ducimus Godrein is blocked, Ducimus Godrein deals 1000 damage to the blocking Strand before damage is dealt.",
   "key": "duciJ"
  },
  {
-  "name": "Raufa",
+  "name": "Raufa Ojivoq",
   "job": "Eastern Guardian",
   "element": "Water",
   "cost": 4,
   "power": 8000,
   "rarity": "Blooded",
   "type": "S",
-  "text": "When Raufa blocks, Raufa gains +2000 until end of turn. When Raufa enters, if you control Jyotsna, activate 1 of your Roots.",
+  "text": "When Raufa Ojivoq blocks, Raufa Ojivoq gains +2000 until end of turn. When Raufa Ojivoq enters, if you control Jyotsna, activate 1 of your Roots.",
   "key": "raufaEG"
  },
  {
-  "name": "Elenith",
+  "name": "Elenith Scalaidhe",
   "job": "Eastern Guardian",
   "element": "Water",
   "cost": 4,
   "power": 8000,
   "rarity": "Blooded",
   "type": "S",
-  "text": "When Elenith blocks, Elenith gains +2000 until end of turn. When Elenith blocks, the attacking Strand loses 1000 power.",
+  "text": "When Elenith Scalaidhe blocks, Elenith Scalaidhe gains +2000 until end of turn. When Elenith Scalaidhe blocks, the attacking Strand loses 1000 power.",
   "key": "elenEG"
  },
  {
-  "name": "Ducimus",
+  "name": "Ducimus Godrein",
   "job": "Eastern Guardian",
   "element": "Water",
   "cost": 4,
   "power": 8000,
   "rarity": "Blooded",
   "type": "S",
-  "text": "When Ducimus blocks, Ducimus gains +2000 until end of turn. While you control Jyotsna, Ducimus gains +2000.",
+  "text": "When Ducimus Godrein blocks, Ducimus Godrein gains +2000 until end of turn. While you control Jyotsna, Ducimus Godrein gains +2000.",
   "key": "duciEG"
  },
  {
-  "name": "Raufa",
+  "name": "Raufa Ojivoq",
   "job": "Remnant Human",
   "element": "Earth",
   "cost": 2,
   "power": 6000,
   "rarity": "Blooded",
   "type": "S",
-  "text": "When Raufa enters from your Slumber, draw 1 card.",
+  "text": "When Raufa Ojivoq enters from your Slumber, draw 1 card.",
   "key": "raufaRH"
  },
  {
-  "name": "Elenith",
+  "name": "Elenith Scalaidhe",
   "job": "Remnant Human",
   "element": "Earth",
   "cost": 2,
   "power": 6000,
   "rarity": "Blooded",
   "type": "S",
-  "text": "When Elenith enters from your Slumber, choose 1 of your opponent's Strands: the chosen Strand loses 2000 until end of turn.",
+  "text": "When Elenith Scalaidhe enters from your Slumber, choose 1 of your opponent's Strands: the chosen Strand loses 2000 until end of turn.",
   "key": "elenRH"
  },
  {
-  "name": "Ducimus",
+  "name": "Ducimus Godrein",
   "job": "Remnant Human",
   "element": "Earth",
   "cost": 2,
   "power": 6000,
   "rarity": "Blooded",
   "type": "S",
-  "text": "When Ducimus enters from your Slumber, Ducimus gains +2000 until end of turn.",
+  "text": "When Ducimus Godrein enters from your Slumber, Ducimus Godrein gains +2000 until end of turn.",
   "key": "duciRH"
  },
  {
-  "name": "Raufa",
+  "name": "Raufa Ojivoq",
   "job": "Merchant",
   "element": "Water",
   "cost": 3,
   "power": 0,
   "rarity": "Blooded",
   "type": "B",
-  "text": "When Raufa enters, search your deck for a Merchant and add the chosen card to your hand. Dim Raufa: produce 1 Water Sap (once per turn).",
+  "text": "When Raufa Ojivoq enters, search your deck for a Merchant and add the chosen card to your hand. Dim Raufa Ojivoq: produce 1 Water Sap (once per turn).",
   "key": "raufaMerch"
  },
  {
-  "name": "Elenith",
+  "name": "Elenith Scalaidhe",
   "job": "Assassin",
   "element": "Water",
   "cost": 5,
   "power": 8000,
   "rarity": "Remnant-Touched",
   "type": "S",
-  "text": "When Elenith enters, if Elenith is the only Strand you control, choose 1 of your opponent's Strands and break the chosen Strand. Elenith cannot be blocked by Strands of 4000 power or less.",
+  "text": "When Elenith Scalaidhe enters, if Elenith Scalaidhe is the only Strand you control, choose 1 of your opponent's Strands and defeat the chosen Strand. Elenith Scalaidhe cannot be blocked by Strands of 4000 power or less.",
   "key": "elenAss"
  },
  {
-  "name": "Elenith",
+  "name": "Elenith Scalaidhe",
   "job": "Swordsman",
   "element": "Metal",
   "cost": 4,
@@ -1287,25 +1287,25 @@
   "key": "elenSw"
  },
  {
-  "name": "Ducimus",
+  "name": "Ducimus Godrein",
   "job": "Right Hand",
   "element": "Water",
   "cost": 5,
   "power": 9000,
   "rarity": "Remnant-Touched",
   "type": "S",
-  "text": "Your Jyotsna gains +2000 and cannot be dimmed by your opponent's abilities. When Ducimus enters, if you control Jyotsna, draw 1 card.",
+  "text": "Your Jyotsna gains +2000 and cannot be dimmed by your opponent's abilities. When Ducimus Godrein enters, if you control Jyotsna, draw 1 card.",
   "key": "duciRight"
  },
  {
-  "name": "Ayla",
+  "name": "Ayla Draemir",
   "job": "Empress",
   "element": "Metal",
   "cost": 7,
   "power": 10000,
   "rarity": "Remnant-Touched",
   "type": "S",
-  "text": "Your Northern Guard Strands gain +1000. When Ayla enters, choose 1 of your opponent's Strands and dim the chosen Strand; the chosen Strand does not activate during the next turn of your opponent.",
+  "text": "Your Northern Guard Strands gain +1000. When Ayla Draemir enters, choose 1 of your opponent's Strands and dim the chosen Strand; the chosen Strand does not activate during the next turn of your opponent.",
   "key": "ayla"
  },
  {
@@ -1360,7 +1360,7 @@
   "power": 9000,
   "rarity": "Remnant-Touched",
   "type": "S",
-  "text": "While you control Ayla, Verrix gains +2000 and First Strike. When Verrix enters, if you control a Northern Guard, draw 1 card.",
+  "text": "While you control Ayla Draemir, Verrix gains +2000 and First Strike. When Verrix enters, if you control a Northern Guard, draw 1 card.",
   "key": "verrixNC"
  },
  {
@@ -1404,7 +1404,7 @@
   "power": 0,
   "rarity": "Remnant-Touched",
   "type": "R",
-  "text": "Relic — attach to a Strand. The holder gains +1000.",
+  "text": "Relic \u2014 attach to a Strand. The holder gains +1000.",
   "key": "remSolma"
  },
  {
@@ -1415,7 +1415,7 @@
   "power": 0,
   "rarity": "Remnant-Touched",
   "type": "R",
-  "text": "Relic — attach to a Strand. The holder gains First Strike.",
+  "text": "Relic \u2014 attach to a Strand. The holder gains First Strike.",
   "key": "remEiros"
  },
  {
@@ -1426,7 +1426,7 @@
   "power": 0,
   "rarity": "Remnant-Touched",
   "type": "R",
-  "text": "Relic — attach to a Strand. When the holder attacks, draw 1 card, then discard 1 card.",
+  "text": "Relic \u2014 attach to a Strand. When the holder attacks, draw 1 card, then discard 1 card.",
   "key": "remVaelThir"
  },
  {
@@ -1437,7 +1437,7 @@
   "power": 0,
   "rarity": "Remnant-Touched",
   "type": "R",
-  "text": "Relic — attach to a Strand. The holder cannot be dimmed by your opponent's abilities.",
+  "text": "Relic \u2014 attach to a Strand. The holder cannot be dimmed by your opponent's abilities.",
   "key": "remKirael"
  },
  {
@@ -1448,7 +1448,7 @@
   "power": 0,
   "rarity": "Remnant-Touched",
   "type": "R",
-  "text": "Relic — attach to a Strand. When Neyor is played, you may dim 1 of your opponent's Strands.",
+  "text": "Relic \u2014 attach to a Strand. When Neyor is played, you may dim 1 of your opponent's Strands.",
   "key": "remNeyor"
  },
  {
@@ -1459,7 +1459,7 @@
   "power": 0,
   "rarity": "Remnant-Touched",
   "type": "R",
-  "text": "Relic — attach to a Strand. The holder gains +1000 for each other Remnant attached to the holder. For Verrix: nothing caps how many Remnants Verrix can hold — Lumae counts all Remnants attached to the holder.",
+  "text": "Relic \u2014 attach to a Strand. The holder gains +1000 for each other Remnant attached to the holder. For Verrix: nothing caps how many Remnants Verrix can hold \u2014 Lumae counts all Remnants attached to the holder.",
   "key": "remLumae"
  },
  {
@@ -1470,7 +1470,7 @@
   "power": 0,
   "rarity": "Remnant-Touched",
   "type": "R",
-  "text": "Relic — attach to a Strand. When the holder would be broken, you may send Tessai to the Slumber instead.",
+  "text": "Relic \u2014 attach to a Strand. When the holder would be defeated, you may send Tessai to the Slumber instead.",
   "key": "remTessai"
  },
  {
@@ -1481,7 +1481,7 @@
   "power": 0,
   "rarity": "Remnant-Touched",
   "type": "R",
-  "text": "Relic — attach to a Strand. [Dim] Orun'Sai: produce 1 Sap of any element (once per turn).",
+  "text": "Relic \u2014 attach to a Strand. [Dim] Orun'Sai: produce 1 Sap of any element (once per turn).",
   "key": "remOrunSai"
  },
  {
@@ -1492,7 +1492,7 @@
   "power": 0,
   "rarity": "Remnant-Touched",
   "type": "R",
-  "text": "Relic — attach to a Strand. When the holder deals damage to a Strand, that Strand loses 2000 more power.",
+  "text": "Relic \u2014 attach to a Strand. When the holder deals damage to a Strand, that Strand loses 2000 more power.",
   "key": "remThrennox"
  },
  {
@@ -1507,36 +1507,36 @@
   "key": "zira"
  },
  {
-  "name": "Daiya",
+  "name": "Daiya Lauriault",
   "job": "Knight Captain",
   "element": "Metal",
   "cost": 5,
   "power": 9000,
   "rarity": "Remnant-Touched",
   "type": "S",
-  "text": "Your Crown's Guard Soldier Strands gain +1000 and First Strike. When Daiya enters, search your deck for a Crown's Guard Soldier and add the chosen card to your hand.",
+  "text": "Your Crown's Guard Soldier Strands gain +1000 and First Strike. When Daiya Lauriault enters, search your deck for a Crown's Guard Soldier and add the chosen card to your hand.",
   "key": "daiyaKC"
  },
  {
-  "name": "Daiya",
+  "name": "Daiya Lauriault",
   "job": "Echelon Commander",
   "element": "Metal",
   "cost": 5,
   "power": 9000,
   "rarity": "Remnant-Touched",
   "type": "S",
-  "text": "When Daiya enters, you may play 1 Echelon Member from your Slumber onto the field.",
+  "text": "When Daiya Lauriault enters, you may play 1 Echelon Member from your Slumber onto the field.",
   "key": "daiyaEC"
  },
  {
-  "name": "Daiya",
+  "name": "Daiya Lauriault",
   "job": "Crown's Guard",
   "element": "Metal",
   "cost": 4,
   "power": 8000,
   "rarity": "Blooded",
   "type": "S",
-  "text": "While you control Zira, Daiya gains +2000. When Daiya blocks, Daiya gains +2000 until end of turn.",
+  "text": "While you control Zira, Daiya Lauriault gains +2000. When Daiya Lauriault blocks, Daiya Lauriault gains +2000 until end of turn.",
   "key": "daiyaCG"
  },
  {
@@ -1584,36 +1584,36 @@
   "key": "ashiRA"
  },
  {
-  "name": "Elani",
+  "name": "Elani Lauriault",
   "job": "Lauriault Daughter",
   "element": "Life",
   "cost": 4,
   "power": 8000,
   "rarity": "Remnant-Touched",
   "type": "S",
-  "text": "When Elani enters, search your deck for a Bandit or Meave and add the chosen card to your hand. Your Bandit Strands gain +1000 while Elani is on the field.",
+  "text": "When Elani Lauriault enters, search your deck for a Bandit or Meave and add the chosen card to your hand. Your Bandit Strands gain +1000 while Elani Lauriault is on the field.",
   "key": "elani"
  },
  {
-  "name": "Alizea",
+  "name": "Alizea Lauriault",
   "job": "Lauriault Daughter",
   "element": "Life",
   "cost": 3,
   "power": 7000,
   "rarity": "Blooded",
   "type": "S",
-  "text": "When Alizea enters, if you control Daiya or Elani, draw 1 card.",
+  "text": "When Alizea Lauriault enters, if you control Daiya Lauriault or Elani Lauriault, draw 1 card.",
   "key": "alizeaLD"
  },
  {
-  "name": "Alizea",
+  "name": "Alizea Lauriault",
   "job": "Fabricated Dream-Born",
   "element": "Metal",
   "cost": 5,
   "power": 9000,
   "rarity": "Remnant-Touched",
   "type": "S",
-  "text": "When Alizea enters, choose 1 Dream-Born Strand: the chosen Strand loses 2000 power until end of turn. Alizea cannot be chosen by the abilities of Dream-Born Strands.",
+  "text": "When Alizea Lauriault enters, choose 1 Dream-Born Strand: the chosen Strand loses 2000 power until end of turn. Alizea Lauriault cannot be chosen by the abilities of Dream-Born Strands.",
   "key": "alizeaFD"
  },
  {
@@ -1734,7 +1734,7 @@
   "power": 7000,
   "rarity": "Blooded",
   "type": "S",
-  "text": "First Strike while you control Daiya.",
+  "text": "First Strike while you control Daiya Lauriault.",
   "key": "echSable"
  },
  {
@@ -1921,7 +1921,7 @@
   "power": 9000,
   "rarity": "Remnant-Touched",
   "type": "S",
-  "text": "When Lysandra breaks a Strand by battle, search your deck for a Sniper card and put the chosen card into your Slumber.",
+  "text": "When Lysandra defeats a Strand by battle, search your deck for a Sniper card and put the chosen card into your Slumber.",
   "key": "lysOL"
  },
  {
@@ -2515,7 +2515,7 @@
   "power": 6000,
   "rarity": "Clan",
   "type": "S",
-  "text": "First Strike. Crown's Guard Duelist gains +1000 while you control Zira or Daiya.",
+  "text": "First Strike. Crown's Guard Duelist gains +1000 while you control Zira or Daiya Lauriault.",
   "key": "cgDuelist"
  },
  {
@@ -2603,7 +2603,7 @@
   "power": 7000,
   "rarity": "Blooded",
   "type": "S",
-  "text": "The first time each of your turns a dimmed opposing Strand is broken, draw 1 card.",
+  "text": "The first time each of your turns a dimmed opposing Strand is defeated, draw 1 card.",
   "key": "xodrenNih2"
  },
  {
@@ -2680,7 +2680,7 @@
   "power": 0,
   "rarity": "Khal'tul",
   "type": "R",
-  "text": "The wielder gains +2000 while attacking a dimmed Strand. If the wielder is Xodren, 7th Swordsman, when the wielder breaks a Strand by battle, draw 1 card.",
+  "text": "The wielder gains +2000 while attacking a dimmed Strand. If the wielder is Xodren, 7th Swordsman, when the wielder defeats a Strand by battle, draw 1 card.",
   "key": "nihTide"
  },
  {
@@ -2735,7 +2735,7 @@
   "power": 0,
   "rarity": "Khal'tul",
   "type": "R",
-  "text": "The wielder gains +1000. If the wielder has the Nihonto job: [2 Sap, use during your Attack phase] The wielder can attack once more this turn, without dimming. After that attack, if the wielder broke an opposing Strand, the wielder gains +2000 until end of turn; if the wielder did not break an opposing Strand, dim the wielder.",
+  "text": "The wielder gains +1000. If the wielder has the Nihonto job: [2 Sap, use during your Attack phase] The wielder can attack once more this turn, without dimming. After that attack, if the wielder defeated an opposing Strand, the wielder gains +2000 until end of turn; if the wielder did not defeat an opposing Strand, dim the wielder.",
   "key": "nihEcho"
  },
  {
@@ -2746,7 +2746,7 @@
   "power": 0,
   "rarity": "Blooded",
   "type": "R",
-  "text": "Attach to a Strand. The holder gains +1000. For Zira or Daiya: your Crown's Guard Soldier Strands gain +1000 while this is attached.",
+  "text": "Attach to a Strand. The holder gains +1000. For Zira or Daiya Lauriault: your Crown's Guard Soldier Strands gain +1000 while this is attached.",
   "key": "rwStandard"
  },
  {
@@ -2834,7 +2834,7 @@
   "power": 0,
   "rarity": "Clan",
   "type": "R",
-  "text": "Attach to a Strand. The holder gains +1000. When the holder is broken, you may put a Varde Church Member card from your Slumber into your hand.",
+  "text": "Attach to a Strand. The holder gains +1000. When the holder is defeated, you may put a Varde Church Member card from your Slumber into your hand.",
   "key": "rwTithe"
  },
  {
@@ -2856,7 +2856,7 @@
   "power": 0,
   "rarity": "Blooded",
   "type": "R",
-  "text": "Attach to a Strand. When the holder enters, draw 1 card, then discard 1 card. For Raufa: draw 2 cards, then discard 1 instead.",
+  "text": "Attach to a Strand. When the holder enters, draw 1 card, then discard 1 card. For Raufa Ojivoq: draw 2 cards, then discard 1 instead.",
   "key": "rwScales"
  },
  {
@@ -2900,7 +2900,7 @@
   "power": 0,
   "rarity": "Remnant-Touched",
   "type": "R",
-  "text": "Attach to a Strand. The holder gains +1000. When the holder is broken, search your deck for a Remnant Relic and add the chosen Remnant Relic to your hand. For Aerin: play the chosen Remnant Relic without paying the cost of the chosen Remnant Relic instead.",
+  "text": "Attach to a Strand. The holder gains +1000. When the holder is defeated, search your deck for a Remnant Relic and add the chosen Remnant Relic to your hand. For Aerin: play the chosen Remnant Relic without paying the cost of the chosen Remnant Relic instead.",
   "key": "rwToken"
  },
  {
@@ -2911,7 +2911,7 @@
   "power": 0,
   "rarity": "Blooded",
   "type": "R",
-  "text": "Attach to a Strand. The holder cannot be chosen by your opponent's abilities. For Daiya: Daiya also gains +1000.",
+  "text": "Attach to a Strand. The holder cannot be chosen by your opponent's abilities. For Daiya Lauriault: Daiya Lauriault also gains +1000.",
   "key": "rwGorget"
  },
  {
@@ -2966,7 +2966,7 @@
   "power": 0,
   "rarity": "Blooded",
   "type": "R",
-  "text": "Attach to a Strand. The holder gains +1000. When the holder attacks, choose 1 of your opponent's dimmed Strands: the chosen Strand does not activate during the next Activation Phase of the controller of the chosen Strand. For Ayla: choose 2 instead.",
+  "text": "Attach to a Strand. The holder gains +1000. When the holder attacks, choose 1 of your opponent's dimmed Strands: the chosen Strand does not activate during the next Activation Phase of the controller of the chosen Strand. For Ayla Draemir: choose 2 instead.",
   "key": "rwWolfMantle"
  },
  {
@@ -2999,7 +2999,7 @@
   "power": 0,
   "rarity": "Clan",
   "type": "R",
-  "text": "Attach to a Strand. The holder gains +1000. When the holder is broken, deal 1000 damage to 1 of your opponent's Strands.",
+  "text": "Attach to a Strand. The holder gains +1000. When the holder is defeated, deal 1000 damage to 1 of your opponent's Strands.",
   "key": "rwFireArc"
  },
  {
@@ -3021,7 +3021,7 @@
   "power": 0,
   "rarity": "Khal'tul",
   "type": "R",
-  "text": "Attach to a Strand. The holder gains +3000 and cannot be blocked by dimmed Strands.",
+  "text": "Attach to a Strand. The holder gains +3000 and cannot be blocked by Strands of cost 5 or more.",
   "key": "rwGlacier"
  },
  {
@@ -3032,7 +3032,7 @@
   "power": 0,
   "rarity": "Remnant-Touched",
   "type": "R",
-  "text": "Attach to a Strand. The holder cannot be blocked. At the end of your turn, if the holder attacked this turn, the holder takes 1000 damage. For Elenith: Elenith takes no damage this way.",
+  "text": "Attach to a Strand. The holder cannot be blocked. At the end of your turn, if the holder attacked this turn, the holder takes 1000 damage. For Elenith Scalaidhe: Elenith Scalaidhe takes no damage this way.",
   "key": "rwVeil"
  },
  {
@@ -3043,7 +3043,7 @@
   "power": 0,
   "rarity": "Clan",
   "type": "R",
-  "text": "Attach to a Strand. The holder gains +1000. When the holder breaks a Strand by battle, you may put a Bandit card from your Slumber into your hand. For Meave: you may also draw 1 card.",
+  "text": "Attach to a Strand. The holder gains +1000. When the holder defeats a Strand by battle, you may put a Bandit card from your Slumber into your hand. For Meave: you may also draw 1 card.",
   "key": "rwFence"
  },
  {
@@ -3164,7 +3164,7 @@
   "power": 0,
   "rarity": "Remnant-Touched",
   "type": "M",
-  "text": "Choose 1 of your opponent's Strands. Deal 8000 damage to the chosen Strand. If the chosen Strand is broken this way, you may return a Strand with cost 3 or less from your Slumber to your hand.",
+  "text": "Choose 1 of your opponent's Strands. Deal 8000 damage to the chosen Strand. If the chosen Strand is defeated this way, you may return a Strand with cost 3 or less from your Slumber to your hand.",
   "key": "nkRootsRem"
  },
  {
@@ -3923,7 +3923,7 @@
   "power": 6000,
   "rarity": "Clan",
   "type": "S",
-  "text": "When Garrote breaks a Strand by battle, choose 1 of your opponent's Roots and dim the chosen Root.",
+  "text": "When Garrote defeats a Strand by battle, choose 1 of your opponent's Roots and dim the chosen Root.",
   "key": "asGarrote"
  },
  {
@@ -4022,7 +4022,7 @@
   "power": 5000,
   "rarity": "Clan",
   "type": "S",
-  "text": "When Grave-Robber is broken, choose a Bandit card in your Slumber and add the chosen card to your hand.",
+  "text": "When Grave-Robber is defeated, choose a Bandit card in your Slumber and add the chosen card to your hand.",
   "key": "bdGraveRobber"
  },
  {
@@ -4242,7 +4242,7 @@
   "power": 5000,
   "rarity": "Clan",
   "type": "S",
-  "text": "Lancer gains First Strike while you control Zira or Daiya.",
+  "text": "Lancer gains First Strike while you control Zira or Daiya Lauriault.",
   "key": "cgLancer"
  },
  {
@@ -4253,7 +4253,7 @@
   "power": 6000,
   "rarity": "Clan",
   "type": "S",
-  "text": "Queen's Own gains +2000 while you control Zira or Daiya.",
+  "text": "Queen's Own gains +2000 while you control Zira or Daiya Lauriault.",
   "key": "cgQueensOwn"
  },
  {
@@ -4539,7 +4539,7 @@
   "power": 0,
   "rarity": "Blooded",
   "type": "B",
-  "text": "[Dim]: Choose 1 Strand: the chosen Strand loses 1000 power for each Nharrokian you control until end of turn (max −3000).",
+  "text": "[Dim]: Choose 1 Strand: the chosen Strand loses 1000 power for each Nharrokian you control until end of turn (max \u22123000).",
   "key": "nhWeaver"
  },
  {
@@ -5456,69 +5456,69 @@
   "key": "pfMonkey"
  },
  {
-  "name": "Raufa",
+  "name": "Raufa Ojivoq",
   "job": "Jackal",
   "element": "Life",
   "cost": 3,
   "power": 7000,
   "rarity": "Remnant-Touched",
   "type": "S",
-  "text": "If there are 3 or more different elements among cards in your Slumber, Raufa gains +1000, Haste and First Strike. If there are 6 or more, Raufa does not dim when Raufa attacks, and Raufa can attack twice in the same turn. When Raufa attacks, if there are 3 or more different elements among cards in your Slumber, choose a Strand. Deal 3000 damage to the chosen Strand.",
+  "text": "If there are 3 or more different elements among cards in your Slumber, Raufa Ojivoq gains +1000, Haste and First Strike. If there are 6 or more, Raufa Ojivoq does not dim when Raufa Ojivoq attacks, and Raufa Ojivoq can attack twice in the same turn. When Raufa Ojivoq attacks, if there are 3 or more different elements among cards in your Slumber, choose a Strand. Deal 3000 damage to the chosen Strand.",
   "key": "rauJackalL"
  },
  {
-  "name": "Raufa",
+  "name": "Raufa Ojivoq",
   "job": "Jackal",
   "element": "Life",
   "cost": 2,
   "power": 5000,
   "rarity": "Blooded",
   "type": "S",
-  "text": "When Raufa enters, choose a Jackal you control. The chosen Jackal gains +2000 until end of turn.",
+  "text": "When Raufa Ojivoq enters, choose a Jackal you control. The chosen Jackal gains +2000 until end of turn.",
   "key": "rauJackalL2"
  },
  {
-  "name": "Elenith",
+  "name": "Elenith Scalaidhe",
   "job": "Jackal",
   "element": "Life",
   "cost": 4,
   "power": 8000,
   "rarity": "Blooded",
   "type": "S",
-  "text": "When Elenith enters, search your deck for a Servant card and add it to your hand.",
+  "text": "When Elenith Scalaidhe enters, search your deck for a Servant card and add it to your hand.",
   "key": "elenJackalL"
  },
  {
-  "name": "Elenith",
+  "name": "Elenith Scalaidhe",
   "job": "Jackal",
   "element": "Life",
   "cost": 3,
   "power": 6000,
   "rarity": "Blooded",
   "type": "S",
-  "text": "When Elenith enters, you may play a Servant card with cost 2 or less from your hand without paying the cost of the chosen Servant card.",
+  "text": "When Elenith Scalaidhe enters, you may play a Servant card with cost 2 or less from your hand without paying the cost of the chosen Servant card.",
   "key": "elenJackalL2"
  },
  {
-  "name": "Ducimus",
+  "name": "Ducimus Godrein",
   "job": "Jackal",
   "element": "Life",
   "cost": 5,
   "power": 9000,
   "rarity": "Remnant-Touched",
   "type": "S",
-  "text": "When Ducimus enters, dim a Strand.",
+  "text": "When Ducimus Godrein enters, dim a Strand.",
   "key": "duciJackalL"
  },
  {
-  "name": "Ducimus",
+  "name": "Ducimus Godrein",
   "job": "Jackal",
   "element": "Life",
   "cost": 3,
   "power": 7000,
   "rarity": "Blooded",
   "type": "S",
-  "text": "Ducimus gains +2000 while you control another Jackal. When Ducimus enters, choose a Strand. The chosen Strand loses 1000 until end of turn.",
+  "text": "Ducimus Godrein gains +2000 while you control another Jackal. When Ducimus Godrein enters, choose a Strand. The chosen Strand loses 1000 until end of turn.",
   "key": "duciJackalL2"
  },
  {
@@ -5705,7 +5705,7 @@
   "power": 6000,
   "rarity": "Clan",
   "type": "S",
-  "text": "Delver cannot be blocked by dimmed Strands.",
+  "text": "Delver cannot be blocked by Strands of cost 5 or more.",
   "key": "exDelver"
  },
  {
@@ -7225,5 +7225,82 @@
   "type": "S",
   "text": "When Crag Brawler enters, dim 1 Strand your opponent controls if you control 3 or more cards of cost 3.",
   "key": "tcCrag"
+ },
+ {
+  "name": "Ducimus Godrein",
+  "job": "Right Hand",
+  "element": "Water",
+  "cost": 5,
+  "power": 8000,
+  "rarity": "Remnant-Touched",
+  "type": "S",
+  "text": "When Ducimus Godrein enters, search your deck for a King card, reveal the chosen card, and put the chosen card into your hand. Shuffle your deck.",
+  "key": "duciRight2"
+ },
+ {
+  "key": "snipGrave",
+  "name": "Grave Sniper",
+  "element": "Water",
+  "type": "Strand",
+  "job": "Sniper",
+  "cost": 3,
+  "power": 5000,
+  "rarity": "Blooded",
+  "text": "When Grave Sniper enters, choose a Sniper card in your Slumber. Play the chosen card onto the field."
+ },
+ {
+  "key": "callFallen",
+  "name": "Call the Fallen",
+  "element": "Life",
+  "type": "Manifestation",
+  "job": "Manifestation",
+  "cost": 2,
+  "power": 0,
+  "rarity": "Clan",
+  "text": "Choose a Sniper card in your Slumber. Add the chosen card to your hand."
+ },
+ {
+  "key": "snipEmber",
+  "name": "Ember Sniper",
+  "element": "Fire",
+  "type": "Strand",
+  "job": "Sniper",
+  "cost": 4,
+  "power": 6000,
+  "rarity": "Blooded",
+  "text": "When Ember Sniper is put into your Slumber from the field, deal 2000 damage to a Strand."
+ },
+ {
+  "key": "snipVigil",
+  "name": "Vigil Sniper",
+  "element": "Life",
+  "type": "Strand",
+  "job": "Sniper",
+  "cost": 3,
+  "power": 6000,
+  "rarity": "Blooded",
+  "text": "If a Lysandra you control would be defeated by damage, you may put Vigil Sniper into your Slumber from the field instead. Lysandra is not defeated."
+ },
+ {
+  "key": "aylaDraemir",
+  "name": "Ayla Draemir",
+  "element": "Metal",
+  "type": "S",
+  "job": "Empress",
+  "cost": 6,
+  "power": 5000,
+  "rarity": "Khal'tul",
+  "text": "At the beginning of your Attack Phase, if there are 5 or fewer cards in your Fray, shuffle your deck, then reveal the top card of your deck. If the revealed card is a Metal card, you may play the revealed card onto the field. If there are 6 cards in your Fray, at the beginning of your Attack Phase, you may search your deck for a Metal card and play the chosen card onto the field."
+ },
+ {
+  "name": "Thol-Gracken",
+  "job": "Warrior Chief",
+  "element": "Earth/Metal",
+  "cost": 7,
+  "power": 10000,
+  "rarity": "Khal'tul",
+  "type": "S",
+  "text": "Your Tharna Warrior Strands gain +1000. When Thol-Gracken enters, search your deck for a card named Rhun'dek, Trekh'shul or Vekk'ha and add the chosen card to your hand.",
+  "key": "tholChief"
  }
 ]

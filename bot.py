@@ -1,15 +1,32 @@
 """
 Webbound TCG Discord Bot
 - Auto-gives the "Server Member" role on join + a little welcome message
-- /card, /randomcard, /starterdecks, /play, /rules (real data: cards.json, 657 printings)
+- /card, /randomcard, /starterdecks, /play, /rules (real data: cards.json, 664 printings)
+- Ranked claims: /claim <code> grants the matching rank role, /leaderboard
+  lists Discord-verified climbers by role, /unclaim (mods) revokes a rank
 - Moderation: /kick, /ban, /timeout, /purge (mod-permission only)
 
 Config is in .env (see .env.example). NEVER share your DISCORD_TOKEN.
+
+Honest note on /claim (read before promising "verification" to players):
+the site's claim codes are deterministic, not signed — the site builds them
+from tier + wins + losses + today's date (see rkClaimCode in the site
+source), and the bot only ever receives the code itself. So /claim v1 checks
+the code's FORMAT (a real tier prefix + 4 digits), enforces one claim per
+code and one (highest) rank per player, and grants the role — it cannot
+independently prove the wins happened. A forged code with the right prefix
+would pass. That is acceptable for a small community launch (mods can
+/unclaim a bad claim), but true proof needs the site to issue signed codes
+(e.g. HMAC with a shared secret) — a site change, not a bot change.
+The Discord ROLE is the durable record: claims.json (the one-claim-per-code
+ledger) lives next to bot.py and is wiped on a Railway redeploy, but roles
+survive redeploys, so /leaderboard reads roles, not the ledger.
 """
 import json
 import os
 import random
-from datetime import timedelta
+import re
+from datetime import datetime, timezone
 from pathlib import Path
 
 import discord
@@ -29,6 +46,63 @@ CARDS = json.loads((BASE / "cards.json").read_text(encoding="utf-8"))
 TYPE_NAMES = {"S": "Strand", "B": "Root", "M": "Manifestation", "R": "Relic"}
 ELEMENT_EMOJI = {"Fire": "🔥", "Water": "💧", "Air": "🌸", "Life": "🌿", "Metal": "⚙️", "Earth": "🪨", "All": "🌳"}
 STARTER_DECKS = ["Crimson Covenant", "Tharna Warrior", "Old Legion Rainbow", "The Low Company", "Performer"]
+
+# Ranked tiers, bottom to top — prefixes and colours mirror the site
+# (RK_TIERS / RK_CODE_PREFIX in the site source). The code carries no
+# division, so a claim grants the TIER role (e.g. "Root"), not a division.
+RANK_TIERS = [
+    {"name": "Seed", "prefix": "SEED", "color": 0x6FAE5A},
+    {"name": "Root", "prefix": "ROOT", "color": 0xB5A642},
+    {"name": "Clan", "prefix": "CLAN", "color": 0x9DB4D0},
+    {"name": "Blooded", "prefix": "BLOOD", "color": 0xA9324A},
+    {"name": "Strandwoven", "prefix": "STRAND", "color": 0x9B7ED9},
+    {"name": "Crownbound", "prefix": "CROWN", "color": 0xC5A253},
+    {"name": "Emberbound", "prefix": "EMBER", "color": 0xE34234},
+    {"name": "Webbound", "prefix": "WEB", "color": 0xFFD98A},
+]
+_CLAIM_RE = re.compile(r"^(" + "|".join(t["prefix"] for t in RANK_TIERS) + r")-(\d{4})$")
+CLAIMS_PATH = BASE / "claims.json"
+
+
+def parse_claim_code(code: str):
+    """Return the tier index for a code like EMBER-4832, or None.
+
+    Format-only check: a real tier prefix + exactly 4 digits. See the
+    module docstring — this does NOT prove the games were played.
+    """
+    m = _CLAIM_RE.match((code or "").strip().upper())
+    if not m:
+        return None
+    return next(i for i, t in enumerate(RANK_TIERS) if t["prefix"] == m.group(1))
+
+
+def rank_name(tier_idx: int) -> str:
+    return RANK_TIERS[tier_idx]["name"]
+
+
+def load_claims() -> dict:
+    """One-claim-per-code ledger: {CODE: {user_id, tier, claimed_at}}."""
+    try:
+        data = json.loads(CLAIMS_PATH.read_text(encoding="utf-8"))
+        return data if isinstance(data, dict) else {}
+    except (OSError, ValueError):
+        return {}
+
+
+def save_claims(claims: dict) -> None:
+    tmp = CLAIMS_PATH.with_suffix(".json.tmp")
+    tmp.write_text(json.dumps(claims, indent=2), encoding="utf-8")
+    os.replace(tmp, CLAIMS_PATH)
+
+
+def member_tier(member) -> int | None:
+    """Highest ranked tier a member currently holds (by role name), or None."""
+    held = {r.name for r in getattr(member, "roles", [])}
+    best = None
+    for i, t in enumerate(RANK_TIERS):
+        if t["name"] in held:
+            best = i
+    return best
 
 
 def search_cards(query: str, limit: int = 10):
@@ -107,7 +181,7 @@ async def on_member_join(member: discord.Member):
             title="Welcome to Webbound TCG! 🕸️",
             description=(
                 f"Hey {member.mention}, welcome in!\n\n"
-                f"🎴 Browse all 657 cards, build a deck, and play free in your browser: {SITE_URL}\n"
+                f"🎴 Browse all 664 cards, build a deck, and play free in your browser: {SITE_URL}\n"
                 f"📖 New here? Try `/starterdecks` and `/rules` — Crimson Covenant is a great first deck.\n"
                 f"Good luck, and may the Web hold."
             ),
@@ -159,6 +233,147 @@ async def ping(interaction: discord.Interaction):
     await interaction.response.send_message("Pong! 🕸️")
 
 
+# ---------- Ranked claims ----------
+
+async def ensure_rank_role(guild: discord.Guild, tier_idx: int) -> discord.Role:
+    """Find the tier's role, or create it (colour matches the site)."""
+    tier = RANK_TIERS[tier_idx]
+    role = discord.utils.get(guild.roles, name=tier["name"])
+    if role is None:
+        role = await guild.create_role(
+            name=tier["name"],
+            colour=discord.Colour(tier["color"]),
+            reason=f"Webbound Ranked role for {tier['name']} (created by /claim)",
+        )
+    return role
+
+
+@tree.command(name="claim", description="Claim a Ranked tier with your code from the site, e.g. /claim EMBER-4832")
+@app_commands.describe(code="Your claim code from the Ranked hub, e.g. EMBER-4832")
+async def claim(interaction: discord.Interaction, code: str):
+    tier_idx = parse_claim_code(code)
+    if tier_idx is None:
+        await interaction.response.send_message(
+            "That doesn't look like a claim code. It should be a tier prefix + 4 digits, "
+            "e.g. `EMBER-4832` — copy it from the Ranked hub after a tier promotion.",
+            ephemeral=True,
+        )
+        return
+    code = code.strip().upper()
+    member = interaction.user
+    guild = interaction.guild
+    if guild is None:
+        await interaction.response.send_message(
+            "Use `/claim` in the Webbound server, not in DMs — the rank role lives there.",
+            ephemeral=True,
+        )
+        return
+    claims = load_claims()
+    prior = claims.get(code)
+    if prior and prior.get("user_id") == member.id:
+        await interaction.response.send_message(
+            f"You've already claimed `{code}` — you hold the **{rank_name(tier_idx)}** rank.",
+            ephemeral=True,
+        )
+        return
+    if prior:
+        await interaction.response.send_message(
+            f"`{code}` was already claimed by <@{prior['user_id']}>. If that's you on another "
+            "account, or something looks off, ask a mod — they can `/unclaim` it.",
+            ephemeral=True,
+        )
+        return
+    current = member_tier(member)
+    if current is not None and current >= tier_idx:
+        await interaction.response.send_message(
+            f"You already hold **{rank_name(current)}**, which is above this code's "
+            f"**{rank_name(tier_idx)}** — nothing to claim.",
+            ephemeral=True,
+        )
+        return
+    try:
+        role = await ensure_rank_role(guild, tier_idx)
+        lower = [r for r in member.roles
+                 if r.name in {t["name"] for t in RANK_TIERS[:tier_idx]}]
+        if lower:
+            await member.remove_roles(*lower, reason=f"Promoted to {rank_name(tier_idx)} via /claim")
+        await member.add_roles(role, reason=f"Ranked claim {code}")
+    except discord.Forbidden:
+        await interaction.response.send_message(
+            "I couldn't grant that role — the bot's role needs to sit above the rank roles "
+            "in Server Settings → Roles (same fix as the Server Member auto-role). Ask a mod.",
+            ephemeral=True,
+        )
+        return
+    claims[code] = {
+        "user_id": member.id,
+        "tier": tier_idx,
+        "claimed_at": datetime.now(timezone.utc).isoformat(),
+    }
+    save_claims(claims)
+    embed = discord.Embed(
+        title=f"🏆 {member.display_name} claimed {rank_name(tier_idx)}",
+        description=(
+            f"{member.mention} ranked up in Ranked — The Ascent!\n"
+            f"Claim code: `{code}`\n"
+            f"See the verified climbers with `/leaderboard`. Only Discord-verified "
+            f"climbers count for season prizes."
+        ),
+        color=RANK_TIERS[tier_idx]["color"],
+    )
+    await interaction.response.send_message(embed=embed)
+
+
+@tree.command(name="leaderboard", description="Verified Ranked climbers, by rank role")
+async def leaderboard(interaction: discord.Interaction):
+    guild = interaction.guild
+    lines = []
+    for tier_idx in range(len(RANK_TIERS) - 1, -1, -1):
+        tier = RANK_TIERS[tier_idx]
+        role = discord.utils.get(guild.roles, name=tier["name"])
+        members = sorted((m.display_name for m in (role.members if role else [])), key=str.lower)
+        shown = members[:20]
+        extra = f" (+{len(members) - len(shown)} more)" if len(members) > len(shown) else ""
+        lines.append(
+            f"**{tier['name']}** — {', '.join(shown) if shown else '—'}{extra}"
+            if members else f"**{tier['name']}** — —"
+        )
+    embed = discord.Embed(
+        title="🏆 Ranked Leaderboard — Discord-verified climbers",
+        description="\n".join(lines),
+        color=0xFFD98A,
+    )
+    embed.set_footer(text="Climb in Ranked — The Ascent, then /claim your code. Only Discord-verified climbers count for season prizes.")
+    await interaction.response.send_message(embed=embed)
+
+
+@tree.command(name="unclaim", description="Revoke a member's rank roles and free their claim codes (mods only)")
+@app_commands.checks.has_permissions(manage_roles=True)
+@app_commands.describe(member="The member whose rank roles to remove")
+async def unclaim(interaction: discord.Interaction, member: discord.Member):
+    rank_roles = [r for r in member.roles if r.name in {t["name"] for t in RANK_TIERS}]
+    if rank_roles:
+        try:
+            await member.remove_roles(*rank_roles, reason=f"Rank revoked by {interaction.user} via /unclaim")
+        except discord.Forbidden:
+            await interaction.response.send_message(
+                "I couldn't remove those roles — the bot's role needs to sit above the rank roles.",
+                ephemeral=True,
+            )
+            return
+    claims = load_claims()
+    freed = [c for c, v in claims.items() if v.get("user_id") == member.id]
+    for c in freed:
+        del claims[c]
+    if freed:
+        save_claims(claims)
+    await interaction.response.send_message(
+        f"Removed {member.mention}'s rank role(s)"
+        + (f" ({', '.join(r.name for r in rank_roles)})" if rank_roles else " (none held)")
+        + (f" and freed {len(freed)} claim code(s)." if freed else ".")
+    )
+
+
 # ---------- Moderation (permission-gated by Discord itself) ----------
 
 @tree.command(name="kick", description="Kick a member (mods only)")
@@ -190,7 +405,7 @@ async def purge(interaction: discord.Interaction, amount: int):
     await interaction.followup.send(f"Deleted {len(deleted)} messages.", ephemeral=True)
 
 
-for cmd in (kick, ban, timeout, purge):
+for cmd in (kick, ban, timeout, purge, unclaim):
     @cmd.error
     async def _mod_error(interaction: discord.Interaction, error):
         await interaction.response.send_message("You don't have permission for that.", ephemeral=True)
